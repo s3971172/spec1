@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>p5.js Sketch</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/addons/p5.sound.min.js"></script>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #f0f4fa;
+        box-sizing: border-box;
+        overflow: hidden;
+        /* No box-shadow or shadow anywhere */
+      }
+      body {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+      }
+      .floating-title {
+        position: fixed;
+        top: 2.2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #fff;
+        padding: 0.7rem 2.2rem;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 2.1rem;
+        font-weight: bold;
+        color: #08bf02;
+        letter-spacing: 0.12em;
+        z-index: 1000;
+        box-shadow: 0 4px 24px rgba(34,51,102,0.07);
+        border: none;
+        border-radius: 1.2rem;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-title">REDO, REUSE, RECYCLE</div>
+    <!-- Sound slider for ambience.wav volume control -->
+    <div id="ambience-volume-bar" style="position:fixed;bottom:2.2rem;right:2.2rem;z-index:1001;background:#fff;padding:0.7rem 0.3rem;border-radius:1.4rem;box-shadow:0 2px 12px rgba(34,51,102,0.07);display:flex;flex-direction:column;align-items:center;gap:0.3rem;width:44px;">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:0.2rem;"><path d="M3 9V15H7L12 20V4L7 9H3Z" fill="#222"/><path d="M16.5 12C16.5 10.067 15.433 8.433 13.999 7.732V16.268C15.433 15.567 16.5 13.933 16.5 12Z" fill="#222"/><path d="M19.07 4.93C21.976 7.837 21.976 12.163 19.07 15.07" stroke="#222" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="range" id="ambience-volume" min="0" max="1" step="0.01" value="1" style="height:120px;width:28px;writing-mode:bt-lr;transform:rotate(270deg);margin:0;">
+    </div>
+    <!-- Slide-in info box for project details -->
+    <div id="info-box" style="position:fixed;bottom:4.7rem;left:2.2rem;z-index:1099;background:#fff;color:#222;padding:1.3rem 1.5rem 1.3rem 1.5rem;border-radius:1.2rem;box-shadow:0 2px 12px rgba(34,51,102,0.07);width:370px;max-width:90vw;transform:translateX(-110%);transition:transform 0.4s cubic-bezier(.77,0,.18,1);font-family:'Segoe UI',Arial,sans-serif;font-size:1.08rem;line-height:1.6;display:flex;flex-direction:column;gap:0.7rem;">
+      <ul style="margin:0;padding-left:1.2em;">
+        <li><strong>Name:</strong> Nguyễn Quốc Cao Trí</li>
+        <li><strong>Group:</strong> Quán Ốc Cây Mè</li>
+        <li><strong>Course:</strong> Digital Media Specialisation 1 - COMM2754 - Sem 1/2026</li>
+        <li><strong>Complete affiliation:</strong> RMIT University Vietnam, Saigon South Campus, School of Communication and Design, Digital Media Program</li>
+        <li><strong>Complete SDG:</strong> No.13 - Climate Action</li>
+        <li><strong>Quote:</strong> “The greatest threat to our planet is the belief that someone else will save it” (Swan 1989, Active Sustainability n.d.).</li>
+      </ul>
+    </div>
+    <!-- Info box toggle button -->
+    <div id="info-box-toggle" style="position:fixed;bottom:2.2rem;left:2.2rem;z-index:1100;cursor:pointer;background:#08bf02;color:#fff;padding:0.6rem 1.1rem;border-radius:1.2rem 1.2rem 0 0;font-size:1.2rem;box-shadow:0 2px 12px rgba(34,51,102,0.07);transition:background 0.2s;">ℹ️ Info</div>
+    <script>
+      // Slide in/out logic for info box
+      const infoBox = document.getElementById('info-box');
+      const infoToggle = document.getElementById('info-box-toggle');
+      let infoBoxOpen = false;
+      infoToggle.addEventListener('click', function() {
+        infoBoxOpen = !infoBoxOpen;
+        if (infoBoxOpen) {
+          infoBox.style.transform = 'translateX(0)';
+          infoToggle.style.background = '#0a8c01';
+        } else {
+          infoBox.style.transform = 'translateX(-110%)';
+          infoToggle.style.background = '#08bf02';
+        }
+      });
+    </script>
+    <!-- End info box -->
+    <script src="waterBottle.js"></script>
+    <script src="earth.js"></script>
+    <script src="leaf.js"></script>
+    <script src="sketch.js"></script>
+  </body>
+</html>
